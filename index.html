@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clique aqui</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #000000;
+      font-family: Arial, sans-serif;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      background-color: #ffffff;
+      color: #000000;
+      cursor: pointer;
+      transition: background-color 0.3s, transform 0.2s;
+      margin-bottom: 20px;
+    }
+
+    button:hover {
+      background-color: #e0e0e0;
+      transform: scale(1.05);
+    }
+
+    .mensagem-container {
+      position: relative;
+      width: 600px;
+    }
+
+    #mensagem img {
+      width: 100%;
+      height: auto;
+      opacity: 0;
+      transform: scale(0.5) rotate(-30deg);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    #mensagem span {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 48px;
+      color: #FF1493;
+      font-weight: bold;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      text-shadow: 2px 2px 8px #000000;
+    }
+
+    #mensagem.mostrar img {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+      animation: balancar 0.5s alternate ease-in-out;
+    }
+
+    #mensagem.mostrar span {
+      opacity: 1;
+    }
+
+    @keyframes balancar {
+      0% { transform: scale(1) rotate(-5deg); }
+      50% { transform: scale(1) rotate(5deg); }
+      100% { transform: scale(1) rotate(-5deg); }
+    }
+  </style>
+</head>
+<body>
+  <button onclick="abrirGoogle()">Enter</button>
+  <div id="mensagem" class="mensagem-container">
+    <img src="sherek.png" alt="Shrek">
+    <span>Eu te amo cocuda</span>
+  </div>
+
+  <script>
+    function abrirGoogle() {
+      const msg = document.getElementById('mensagem');
+      msg.classList.add('mostrar');
+
+      // Redireciona instantaneamente, mas a animação ainda é visível por 0,4s
+      setTimeout(() => {
+        window.location.replace("https://www.google.com");
+      }, 400);
+    }
+  </script>
+</body>
+</html>
